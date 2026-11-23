@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package week_03;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -17,6 +18,7 @@ public class frm_KetNoiSQL extends javax.swing.JFrame {
      */
     public frm_KetNoiSQL() {
         initComponents();
+        setLocationRelativeTo(null);
     }
 
     /**
@@ -33,6 +35,15 @@ public class frm_KetNoiSQL extends javax.swing.JFrame {
         txt_server = new javax.swing.JTextField();
         jLabel3 = new javax.swing.JLabel();
         txt_port = new javax.swing.JTextField();
+        jLabel4 = new javax.swing.JLabel();
+        txt_database = new javax.swing.JTextField();
+        jLabel5 = new javax.swing.JLabel();
+        txt_user = new javax.swing.JTextField();
+        jLabel6 = new javax.swing.JLabel();
+        txt_password = new javax.swing.JPasswordField();
+        btn_test = new javax.swing.JButton();
+        btn_history = new javax.swing.JButton();
+        lbl_status = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Kết nối Microsoft SQL Server");
@@ -48,6 +59,24 @@ public class frm_KetNoiSQL extends javax.swing.JFrame {
 
         txt_port.setText("14333");
 
+        jLabel4.setText("Database:");
+
+        txt_database.setText("LAB3_MaHoaKhoaCongKhai");
+
+        jLabel5.setText("User:");
+
+        txt_user.setText("lab3_user");
+
+        jLabel6.setText("Password:");
+
+        btn_test.setText("Test Connection");
+        btn_test.addActionListener(this::btn_testActionPerformed);
+
+        btn_history.setText("Xem lịch sử");
+        btn_history.addActionListener(this::btn_historyActionPerformed);
+
+        lbl_status.setText("Chưa kết nối.");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -55,15 +84,35 @@ public class frm_KetNoiSQL extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGap(14, 14, 14)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel1)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel2)
-                            .addComponent(jLabel3))
-                        .addGap(30, 30, 30)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(txt_server, javax.swing.GroupLayout.PREFERRED_SIZE, 288, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txt_port, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                    .addComponent(lbl_status)
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addComponent(jLabel1)
+                        .addGroup(layout.createSequentialGroup()
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(jLabel2)
+                                .addComponent(jLabel3))
+                            .addGap(30, 30, 30)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(txt_server, javax.swing.GroupLayout.PREFERRED_SIZE, 288, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(txt_port, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGroup(layout.createSequentialGroup()
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(jLabel4)
+                                .addComponent(jLabel5))
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(txt_database)
+                                .addComponent(txt_user)))
+                        .addGroup(layout.createSequentialGroup()
+                            .addComponent(jLabel6)
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(txt_password)
+                                .addGroup(layout.createSequentialGroup()
+                                    .addComponent(btn_test, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGap(18, 18, 18)
+                                    .addComponent(btn_history, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGap(0, 0, Short.MAX_VALUE))))))
                 .addContainerGap(33, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -79,11 +128,47 @@ public class frm_KetNoiSQL extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel3)
                     .addComponent(txt_port, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(179, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel4)
+                    .addComponent(txt_database, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jLabel5)
+                    .addComponent(txt_user, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel6)
+                    .addComponent(txt_password, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btn_test)
+                    .addComponent(btn_history))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lbl_status)
+                .addContainerGap(14, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btn_testActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_testActionPerformed
+        try {
+            int port = Integer.parseInt(txt_port.getText().trim());
+            DbConfig.set(txt_server.getText().trim(), port, txt_database.getText().trim(),
+                    txt_user.getText().trim(), txt_password.getPassword());
+            lbl_status.setText("<html>" + DbConfig.test() + "</html>");
+        } catch (Exception ex) {
+            DbConfig.clear();
+            lbl_status.setText("<html>Kết nối thất bại: " + ex.getMessage() + "</html>");
+            JOptionPane.showMessageDialog(this, ex.getMessage(),
+                    "Không kết nối được SQL Server", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btn_testActionPerformed
+
+    private void btn_historyActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_historyActionPerformed
+        new frm_LichSu().setVisible(true);
+    }//GEN-LAST:event_btn_historyActionPerformed
 
     /**
      * @param args the command line arguments
@@ -111,10 +196,19 @@ public class frm_KetNoiSQL extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btn_history;
+    private javax.swing.JButton btn_test;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel lbl_status;
+    private javax.swing.JTextField txt_database;
+    private javax.swing.JPasswordField txt_password;
     private javax.swing.JTextField txt_port;
     private javax.swing.JTextField txt_server;
+    private javax.swing.JTextField txt_user;
     // End of variables declaration//GEN-END:variables
 }
